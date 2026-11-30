@@ -22,8 +22,9 @@ Glowtide Cove is a relaxed fishing game for Roblox, set in a moonlit sea cave. T
 10. [The new spawn](#10-the-new-spawn)
 11. [Talking worms](#11-talking-worms)
 12. [Security review](#12-security-review)
-13. [What we learned](#what-we-learned)
-14. [What's left](#whats-left)
+13. [Staff and tester tools](#13-staff-and-tester-tools)
+14. [What we learned](#what-we-learned)
+15. [What's left](#whats-left)
 
 ---
 
@@ -206,6 +207,19 @@ We read through the active game scripts before adding saved coins or real leader
 
 In a test with one player, a fake long-distance teleport was pulled back and faked clicks didn't catch a fish. Walking to the dock and normal fishing still worked. Several other changes still need testing, and **no game can block every cheat**. We're keeping the exact checks private.
 
+## 13. Staff and tester tools
+
+**What we did:**
+- **Bug reports:** we built a report form for testers. The server checks their role, and there are limits to stop spam. Reports **can't be sent or saved anywhere yet**.
+- **Rank tags:** staff get a colorful rank name and a small doodle above their username. We've only seen the Developer tag in the game so far.
+- **Data wipe:** chosen staff can clear an online player's fish, coins, rods or settings. The server checks their role each time, and they must type the player's username to confirm.
+
+**❌ What didn't work:** some tag doodles looked too polished or too AI-made, and the first wipe screen felt corny.
+
+**✅ How we fixed it:** we used simple, wonky line doodles for the tags and a plain dark gray wipe screen.
+
+**Testing:** with one account, people without a tester role couldn't use the report form. In scripted tests, wiping fish and coins left the rod alone, and wiping rods reset the rod. A wrong username or choosing nothing was blocked. We haven't tested wiping settings or another player's data, or tried the tools with real testers.
+
 ---
 
 ## What we learned
@@ -227,7 +241,9 @@ In a test with one player, a fake long-distance teleport was pulled back and fak
 **To build or finish**
 - [ ] Save players' fishing progress
 - [ ] Add real leaderboard scores
-- [ ] Give better rods their own look
+- [ ] Give better rods their own look (we've previewed five goofy rods and a rowboat shop, but they aren't in the game)
+- [ ] Give bug reports somewhere to go
+- [ ] Finish the tester panel and its tools
 - [ ] Find and fix the character head animation problem
 - [ ] Add more floors (players will try to reach the bottom, then start over; what they'll get for that isn't decided)
 
@@ -236,6 +252,7 @@ In a test with one player, a fake long-distance teleport was pulled back and fak
 - [ ] Fix the custom rock images, which didn't load in a test after the game moved to a group (they may need new permissions, but we haven't confirmed the cause)
 - [ ] Test on real phones, tablets and controllers
 - [ ] Test with several players
+- [ ] Test the staff tools with real staff and testers
 - [ ] Test the published game, including saved settings
 - [ ] Finish testing the security changes, including with lag and respawning
 
