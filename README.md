@@ -4,7 +4,7 @@ Glowtide Cove is a relaxed fishing game for Roblox, set in a moonlit sea cave. T
 
 > **🔒 The game's code is not public.** This repository is only a development log. It has no scripts or game files, and it leaves out details that could help cheaters.
 
-**Status (30 November 2026):** in development and private. This log covers 29–30 November. Some of the newest work hasn't been confirmed as saved to the Roblox version yet.
+**Status (30 November 2026):** in development and private. This log covers 29–30 November. The creator has published the game privately on Roblox, but we haven't checked the live version yet.
 
 **Made with:** Roblox Studio, Luau (Roblox's coding language), and Claude, an AI assistant connected to Studio. Claude wrote code, ran tests and took screenshots. The game's creator chose the direction, gave feedback and approved or rejected designs.
 
@@ -23,8 +23,11 @@ Glowtide Cove is a relaxed fishing game for Roblox, set in a moonlit sea cave. T
 11. [Talking worms](#11-talking-worms)
 12. [Security review](#12-security-review)
 13. [Staff and tester tools](#13-staff-and-tester-tools)
-14. [What we learned](#what-we-learned)
-15. [What's left](#whats-left)
+14. [Saving progress](#14-saving-progress)
+15. [Phone, console and slow internet tests](#15-phone-console-and-slow-internet-tests)
+16. [A separate test game](#16-a-separate-test-game)
+17. [What we learned](#what-we-learned)
+18. [What's left](#whats-left)
 
 ---
 
@@ -212,13 +215,43 @@ In a test with one player, a fake long-distance teleport was pulled back and fak
 **What we did:**
 - **Bug reports:** we built a report form for testers. The server checks their role, and there are limits to stop spam. Reports **can't be sent or saved anywhere yet**.
 - **Rank tags:** staff get a colorful rank name and a small doodle above their username. We've only seen the Developer tag in the game so far.
-- **Data wipe:** chosen staff can clear an online player's fish, coins, rods or settings. The server checks their role each time, and they must type the player's username to confirm.
+- **Data wipe:** chosen staff can clear an online player's fish, coins, rods, Catch Book or settings. A Select all button picks everything. The server checks their role each time, and they must type the player's username to confirm.
 
 **❌ What didn't work:** some tag doodles looked too polished or too AI-made, and the first wipe screen felt corny.
 
 **✅ How we fixed it:** we used simple, wonky line doodles for the tags and a plain dark gray wipe screen.
 
-**Testing:** with one account, people without a tester role couldn't use the report form. In scripted tests, wiping fish and coins left the rod alone, and wiping rods reset the rod. A wrong username or choosing nothing was blocked. We haven't tested wiping settings or another player's data, or tried the tools with real testers.
+**Testing:** with one account, people without a tester role couldn't use the report form. In scripted tests, wiping fish and coins left the rod alone, and wiping rods reset the rod. A wrong username or choosing nothing was blocked. The Catch Book wipe ran, but that book was empty. We haven't tested wiping settings or another player's data, or tried the tools with real testers.
+
+## 14. Saving progress
+
+**What we did:** we built saving for coins, rods, unsold fish and the Catch Book. The game saves regularly and when a player leaves. It's also built to stop two servers from changing the same save at once.
+
+**If loading fails:** players see a message and can still play, but that visit isn't saved. This helps protect their old save. When Studio's access to saved data was off, the failed load was handled safely.
+
+**Testing:** all 10 checks with fake saves passed. In a playtest with temporary fake storage, loading, regular saves, saving on leaving and saving after a progress wipe worked. **We haven't tested real Roblox saves yet**, or saving with two real servers.
+
+**⚠️ Known limit:** after a server crash, players may have to wait up to about two and a half minutes for their save.
+
+## 15. Phone, console and slow internet tests
+
+We did these tests in Studio, not on real devices. Saving was off, and scripts or simulated buttons did the pressing.
+
+| Test | What happened |
+|---|---|
+| Phone | The catch bar and Cancel button didn't overlap in one picture. We didn't finish a catch. |
+| Console | Casting and cancelling worked. The Settings button and rank tag look small on a TV, and Settings is close to the edge. We haven't fixed this yet. |
+| Slow 3G | One catch worked, with no spam warning. The cast took about half a second to show. |
+
+**❌ What went wrong:** the data wipe screen was too tall for the phone.
+
+**✅ Fix:** it now shrinks to fit. Staff still can't open it on a phone or console.
+
+## 16. A separate test game
+
+The creator made a private copy of the game for testing. Its saves are separate, so tests there won't change saves in the main game. Changes don't copy between the two games, so we check which one is open before editing, saving or publishing.
+
+In Studio, the test game's map and spawn loaded. The only errors in the log were about saving, because Studio's access to saved data is off. We haven't tested fishing, selling or saving in the live test game.
 
 ---
 
@@ -239,7 +272,7 @@ In a test with one player, a fake long-distance teleport was pulled back and fak
 ## What's left
 
 **To build or finish**
-- [ ] Save players' fishing progress
+- [x] Build saving for fishing progress (real saves still need testing)
 - [ ] Add real leaderboard scores
 - [ ] Give better rods their own look (we've previewed five goofy rods and a rowboat shop, but they aren't in the game)
 - [ ] Give bug reports somewhere to go
@@ -248,7 +281,8 @@ In a test with one player, a fake long-distance teleport was pulled back and fak
 - [ ] Add more floors (players will try to reach the bottom, then start over; what they'll get for that isn't decided)
 
 **To check or test**
-- [ ] Make sure the newest work is saved to the Roblox version
+- [ ] Check the newest work in the live version
+- [ ] Test saving progress with real Roblox saves
 - [ ] Fix the custom rock images, which didn't load in a test after the game moved to a group (they may need new permissions, but we haven't confirmed the cause)
 - [ ] Test on real phones, tablets and controllers
 - [ ] Test with several players
