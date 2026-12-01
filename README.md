@@ -1,8 +1,8 @@
-# 🎣 Glowtide Cove: how it's made
+# Glowtide Cove: how it's made
 
 Glowtide Cove is a relaxed fishing game for Roblox, set in a moonlit sea cave. This is the story of how it's being built: what we did, what went wrong and how we fixed it.
 
-> **🔒 The game's code is not public.** This repository is only a development log. It has no scripts or game files, and it leaves out details that could help cheaters.
+> **The game's code is not public.** This repository is only a development log. It has no scripts or game files, and it leaves out details that could help cheaters.
 
 **Status (30 November 2026):** in development and private. This log covers 29–30 November. The creator has published the game privately on Roblox, but we haven't checked the live version yet.
 
@@ -39,41 +39,41 @@ This log starts with a fishing game that already had one main script. It built t
 
 ## 2. The first map
 
-**❌ What went wrong:** Claude built a whole new map without showing a design first. The creator didn't like it, so that work was wasted.
+**What went wrong:** Claude built a whole new map without showing a design first. The creator didn't like it, so that work was wasted.
 
-**✅ How we fixed it:**
+**How we fixed it:**
 - Claude drew a new idea: a moonlit cove seen from inside a sea cave. The creator loved it.
 - We turned the old map off and started the new one in small batches.
 
-**❌ Next problem:** the map script stopped early because it used a material that Roblox terrain doesn't support.
+**Next problem:** the map script stopped early because it used a material that Roblox terrain doesn't support.
 
-**✅ Fix:** we switched to a supported material. The error came back, so we checked that the change had really saved, then turned the scripts on one at a time. The texture script then ran without errors.
+**Fix:** we switched to a supported material. The error came back, so we checked that the change had really saved, then turned the scripts on one at a time. The texture script then ran without errors.
 
 ## 3. The cave and custom rock
 
-**❌ What went wrong:** the first cave looked lumpy because it was made from big, overlapping balls of rock. Strong colored lights split the walls into purple and blue, and the rock and moss looked like camouflage. Claude had only checked the view out to sea, not the back wall.
+**What went wrong:** the first cave looked lumpy because it was made from big, overlapping balls of rock. Strong colored lights split the walls into purple and blue, and the rock and moss looked like camouflage. Claude had only checked the view out to sea, not the back wall.
 
-**✅ How we fixed it:**
+**How we fixed it:**
 - Rebuilt the cave as one smooth, curved shape with slimmer rock spikes.
 - Made an original rock texture with code, using three images for color, bumps and roughness.
 
-**❌ Uploading got stuck:** one upload tool hung for over four minutes without showing an error.
+**Uploading got stuck:** one upload tool hung for over four minutes without showing an error.
 
-**✅ Fix:** a different upload method showed that Studio needed permission for the image folder. The creator allowed it, and all three images uploaded. We never found out for sure why the first tool hung.
+**Fix:** a different upload method showed that Studio needed permission for the image folder. The creator allowed it, and all three images uploaded. We never found out for sure why the first tool hung.
 
-**❌ Then Play got stuck:** the test wouldn't finish starting.
+**Then Play got stuck:** the test wouldn't finish starting.
 
-**✅ Fix:** we found a breakpoint, a marker that pauses code, in a script. After we removed it, the map ran. Now we look for breakpoints first if Play gets stuck.
+**Fix:** we found a breakpoint, a marker that pauses code, in a script. After we removed it, the map ran. Now we look for breakpoints first if Play gets stuck.
 
-**❌ Brown patches:** the leafy grass material turned into brown dirt on steep walls.
+**Brown patches:** the leafy grass material turned into brown dirt on steep walls.
 
-**✅ Fix:** we used rock there instead and added small bumps. All 1,382 wall spots we checked were rock.
+**Fix:** we used rock there instead and added small bumps. All 1,382 wall spots we checked were rock.
 
 ## 4. Lighting and decorations
 
 **What we did:** the first rock test was too dark, and the pier was too orange. We added soft moonlight, vines and seven glowing fish lanterns. Later, we added an anglerfish sign, a weathered wooden dock, buoys, mist, jumping fish and splashes.
 
-| ❌ What went wrong | ✅ What we did |
+| What went wrong | What we did |
 |---|---|
 | The first decorations were sunk into the sand, and one touched a sign. | Measured the ground height, moved them and checked for overlaps. |
 | The entrance sign looked blank because its text was squashed. | Replaced it with the anglerfish sign. |
@@ -87,7 +87,7 @@ This log starts with a fishing game that already had one main script. It built t
 
 **What we did:** we added a rod that scales with the character's hand, casting animations and a ball that flies into the water. Players can fish from more of the dock, and a Fish Book shows their unsold fish.
 
-| ❌ What went wrong | ✅ How we fixed it |
+| What went wrong | How we fixed it |
 |---|---|
 | Clicking during a cast could cancel it. | Clicking no longer cancels, and players stay in place until the cast ends. |
 | Players needed a way to cancel. | Added cancelling with Space and a Cancel button for phones. |
@@ -96,35 +96,35 @@ This log starts with a fishing game that already had one main script. It built t
 | The phone's Cancel button overlapped the jump button. | Moved it up. It no longer overlaps on a simulated phone, but we haven't confirmed a tap in its new spot. |
 | Cancelling still played the full reel animation. | Added a quick cancel that starts before the server replies. If the line hasn't been thrown, it stays in. If it has, the ball comes straight back. |
 
-**❌ Wrong timer:** the creator asked for three seconds **between throws**. Claude shortened the wait for a bite instead, but that starts **after** the throw.
+**Wrong timer:** the creator asked for three seconds **between throws**. Claude shortened the wait for a bite instead, but that starts **after** the throw.
 
-**✅ Fix:** we added a separate three-second wait after each catch, lost fish or cancelled cast. In our tests, it lasted three seconds after a catch and after a lost fish.
+**Fix:** we added a separate three-second wait after each catch, lost fish or cancelled cast. In our tests, it lasted three seconds after a catch and after a lost fish.
 
 ## 6. The catch bar
 
 **What we did:** fishing is meant to be relaxing, so the bar slowly fills by itself. Clicking helps it fill faster, and rarer fish take longer.
 
-**❌ What went wrong:** players could click as fast as possible. We tried a bubble idea, but the creator found it annoying.
+**What went wrong:** players could click as fast as possible. We tried a bubble idea, but the creator found it annoying.
 
-**✅ Fix:** clicking too fast now shows "Slow down!" and turns the bar red. If the player keeps going, the fish gets away.
+**Fix:** clicking too fast now shows "Slow down!" and turns the bar red. If the player keeps going, the fish gets away.
 
-**❌ The first limit was too high:** normal spam-clicking was still allowed.
+**The first limit was too high:** normal spam-clicking was still allowed.
 
-**✅ Fix:** we lowered the limit and made the check react faster. It now counts clicks outside the bar too. In scripted tests, spam-clicking lost the fish and steady clicking caught it. After trying the update, the creator said it works.
+**Fix:** we lowered the limit and made the check react faster. It now counts clicks outside the bar too. In scripted tests, spam-clicking lost the fish and steady clicking caught it. After trying the update, the creator said it works.
 
 ## 7. The ocean
 
 The ocean took a lot of tries.
 
-1. **❌ Bright water:** adding strong lights washed out the colors and tinted the dock.
-   **✅ Fix:** we used darker water with a few soft blue and teal lights.
-2. **❌ Glowing smoke:** we could see the straight edges of the smoke layer from above, so we removed it.
-3. **❌ Glowing lines:** these looked fake, so we removed them too.
-4. **✅ Moving light pattern:** we tried a free pattern from the Roblox store that looks like light moving through water. The creator liked how it looked, so we built it into the ocean.
-5. **❌ "Clear water":** Claude made the water see-through, but the creator wanted dark, shiny water like in their photo.
-   **✅ Fix:** the photo used Studio's highest graphics level, but our test used Automatic. At the highest level, the reflections came back. We then made the water a little more reflective.
+1. **Bright water:** adding strong lights washed out the colors and tinted the dock.
+   **Fix:** we used darker water with a few soft blue and teal lights.
+2. **Glowing smoke:** we could see the straight edges of the smoke layer from above, so we removed it.
+3. **Glowing lines:** these looked fake, so we removed them too.
+4. **Moving light pattern:** we tried a free pattern from the Roblox store that looks like light moving through water. The creator liked how it looked, so we built it into the ocean.
+5. **"Clear water":** Claude made the water see-through, but the creator wanted dark, shiny water like in their photo.
+   **Fix:** the photo used Studio's highest graphics level, but our test used Automatic. At the highest level, the reflections came back. We then made the water a little more reflective.
 
-**⚠️ Still a limit:** the water can look flat on lower graphics settings, and the game can't raise a player's graphics level.
+**Still a limit:** the water can look flat on lower graphics settings, and the game can't raise a player's graphics level.
 
 **Gentler movement:** we slowed the moving pattern and softened the glow to help lower the seizure risk. The Less Motion setting calms the ocean even more. This hasn't been medically tested, and we haven't checked the rest of the game for seizure risk, so **we can't promise it's safe for everyone**.
 
@@ -141,13 +141,13 @@ We also removed a whirlpool that didn't lead anywhere yet.
 
 We dropped a fish-shaped menu and some thin writing that was hard to read.
 
-**❌ Settings wouldn't load in Studio:** the same error came back after several tries.
+**Settings wouldn't load in Studio:** the same error came back after several tries.
 
-**✅ Fix:** a screenshot showed that Studio's access to saved data was off. Once the creator turned it on, saved settings loaded after we restarted the test. We later turned it off again before setting up friend testing. We haven't tested saving in the published game.
+**Fix:** a screenshot showed that Studio's access to saved data was off. Once the creator turned it on, saved settings loaded after we restarted the test. We later turned it off again before setting up friend testing. We haven't tested saving in the published game.
 
-**❌ A review found more risks:** if settings didn't load, players weren't told and the game didn't try again. Some last-second changes could also be lost.
+**A review found more risks:** if settings didn't load, players weren't told and the game didn't try again. Some last-second changes could also be lost.
 
-**✅ Fix:** the game now tries again and shows a message if loading fails. It also sends changes sooner and tries harder to save them when a player leaves. This makes losing changes less likely, but it can still happen. We haven't tested the load and save failures yet.
+**Fix:** the game now tries again and shows a message if loading fails. It also sends changes sooner and tries harder to save them when a player leaves. This makes losing changes less likely, but it can still happen. We haven't tested the load and save failures yet.
 
 **Music:** we started with one song, then added a shuffled list of 16 from APM's music on Roblox. We chose APM because Roblox says its music is licensed for use in Roblox games. The songs are **still copyrighted**, and that doesn't mean they can be used anywhere else. In Studio, the game remembered our song choices after we restarted the test.
 
@@ -158,12 +158,12 @@ We used Studio to copy a slow connection, like playing from Australia. We also a
 | Test | Fish caught |
 |---|---|
 | Slow connection | 3 out of 3 |
-| Slow connection + lag spike, **before the fix** | ❌ 0 out of 3 |
-| Slow connection + lag spike, **after the fix** | ✅ 3 out of 3 |
+| Slow connection + lag spike, **before the fix** | 0 out of 3 |
+| Slow connection + lag spike, **after the fix** | 3 out of 3 |
 
-**❌ Likely cause:** the lag spike made several normal clicks arrive at once, so they looked like spam.
+**Likely cause:** the lag spike made several normal clicks arrive at once, so they looked like spam.
 
-**✅ Fix:** we changed the spam check to handle late clicks. In one more test on the slow connection, real spam was still caught. We made the check safer later, during the [security review](#12-security-review). We haven't repeated the lag spike test since then.
+**Fix:** we changed the spam check to handle late clicks. In one more test on the slow connection, real spam was still caught. We made the check safer later, during the [security review](#12-security-review). We haven't repeated the lag spike test since then.
 
 We also tested performance on one PC, before some of the newer features were added. Standing still, the game averaged 60 frames per second. The vines and lanterns made up about a third of the shapes drawn in one view. We tried simpler leaves, but the first ones looked blocky and the next looked a bit like thorns, so we haven't added them.
 
@@ -177,9 +177,9 @@ We also tested performance on one PC, before some of the newer features were add
 - **The characters' faces were too similar:** we gave the worms different faces.
 - **The starfish's two-tooth face didn't look right:** we gave it big, shiny eyes, rosy cheeks and a small smile.
 
-**❌ Our biggest mistake:** the preview grew to **847 parts** that only existed while the game was running. Claude couldn't find a practical way to copy them into the saved game.
+**Our biggest mistake:** the preview grew to **847 parts** that only existed while the game was running. Claude couldn't find a practical way to copy them into the saved game.
 
-**✅ How we fixed it:** we rebuilt the spawn area as a permanent script. All 847 parts were there, and the part counts and combined positions of the five main groups matched the preview. We didn't compare every detail of the other 69 parts.
+**How we fixed it:** we rebuilt the spawn area as a permanent script. All 847 parts were there, and the part counts and combined positions of the five main groups matched the preview. We didn't compare every detail of the other 69 parts.
 
 **New rule:** build each part properly once it's approved, before adding more.
 
@@ -189,19 +189,19 @@ The boards say **"Coming soon!"** because score saving isn't built yet. We didn'
 
 **What we did:** we turned the four spawn worms into characters that sway, look at nearby players and sleep when everyone is far away. One of them, JojoFluffy, can talk.
 
-**❌ What didn't work:** the creator didn't like the spotted skin, the worms popping in and out, Roblox's gray button or the plain chat box.
+**What didn't work:** the creator didn't like the spotted skin, the worms popping in and out, Roblox's gray button or the plain chat box.
 
-**✅ How we fixed it:** we gave the worms cloth-like skin and sandy burrows, and gave JojoFluffy a teal chat box. They're solid too, so players can't walk through them. Other buttons are hidden during the chat, except the one for casting. In testing, the chat opened and closed, and the hidden buttons came back.
+**How we fixed it:** we gave the worms cloth-like skin and sandy burrows, and gave JojoFluffy a teal chat box. They're solid too, so players can't walk through them. Other buttons are hidden during the chat, except the one for casting. In testing, the chat opened and closed, and the hidden buttons came back.
 
 ## 12. Security review
 
 We read through the active game scripts before adding saved coins or real leaderboards. The review didn't include real attacks or a full check of the scripts that were turned off.
 
-**✅ What looked good:** the server controls coins, prices, fish and rod upgrades. We didn't find a way for players to directly give themselves coins or free rods.
+**What looked good:** the server controls coins, prices, fish and rod upgrades. We didn't find a way for players to directly give themselves coins or free rods.
 
-**❌ What needed work:** some checks trusted information from the player's device too much. We also found ways that errors, or leaving at the wrong time, could cause problems.
+**What needed work:** some checks trusted information from the player's device too much. We also found ways that errors, or leaving at the wrong time, could cause problems.
 
-**✅ What we changed:**
+**What we changed:**
 - Added stronger movement and fishing checks.
 - Limited how many messages players can send to the server.
 - Made the game clean up better after errors, or if someone leaves while joining.
@@ -217,9 +217,9 @@ In a test with one player, a fake long-distance teleport was pulled back and fak
 - **Rank tags:** staff get a colorful rank name and a small doodle above their username. We've only seen the Developer tag in the game so far.
 - **Data wipe:** chosen staff can clear an online player's fish, coins, rods, Catch Book or settings. A Select all button picks everything. The server checks their role each time, and they must type the player's username to confirm.
 
-**❌ What didn't work:** some tag doodles looked too polished or too AI-made, and the first wipe screen felt corny.
+**What didn't work:** some tag doodles looked too polished or too AI-made, and the first wipe screen felt corny.
 
-**✅ How we fixed it:** we used simple, wonky line doodles for the tags and a plain dark gray wipe screen.
+**How we fixed it:** we used simple, wonky line doodles for the tags and a plain dark gray wipe screen.
 
 **Testing:** with one account, people without a tester role couldn't use the report form. In scripted tests, wiping fish and coins left the rod alone, and wiping rods reset the rod. A wrong username or choosing nothing was blocked. The Catch Book wipe ran, but that book was empty. We haven't tested wiping settings or another player's data, or tried the tools with real testers.
 
@@ -231,7 +231,7 @@ In a test with one player, a fake long-distance teleport was pulled back and fak
 
 **Testing:** all 10 checks with fake saves passed. In a playtest with temporary fake storage, loading, regular saves, saving on leaving and saving after a progress wipe worked. **We haven't tested real Roblox saves yet**, or saving with two real servers.
 
-**⚠️ Known limit:** after a server crash, players may have to wait up to about two and a half minutes for their save.
+**Known limit:** after a server crash, players may have to wait up to about two and a half minutes for their save.
 
 ## 15. Phone, console and slow internet tests
 
@@ -243,9 +243,9 @@ We did these tests in Studio, not on real devices. Saving was off, and scripts o
 | Console | Casting and cancelling worked. The Settings button and rank tag look small on a TV, and Settings is close to the edge. We haven't fixed this yet. |
 | Slow 3G | One catch worked, with no spam warning. The cast took about half a second to show. |
 
-**❌ What went wrong:** the data wipe screen was too tall for the phone.
+**What went wrong:** the data wipe screen was too tall for the phone.
 
-**✅ Fix:** it now shrinks to fit. Staff still can't open it on a phone or console.
+**Fix:** it now shrinks to fit. Staff still can't open it on a phone or console.
 
 ## 16. A separate test game
 
