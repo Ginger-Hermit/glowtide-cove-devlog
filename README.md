@@ -1,10 +1,10 @@
-# Glowtide Cove: how it's made
+﻿# Glowtide Cove: how it's made
 
 Glowtide Cove is a relaxed fishing game for Roblox, set in a moonlit sea cave. This is the story of how it's being built: what we did, what went wrong and how we fixed it.
 
 > **The game's code is not public.** This repository is only a development log. It has no scripts or game files, and it leaves out details that could help cheaters.
 
-**Status (3 December 2026):** in development and private. This log covers 29 November – 3 December. The creator has published the game privately on Roblox, but we haven't checked the live version yet.
+**Status (3 December 2026):** in development and private. This log covers 29 November â€“ 3 December. The creator has published the game privately on Roblox, but we haven't checked the live version yet.
 
 **Made with:** Roblox Studio, Luau (Roblox's coding language), and Claude, an AI assistant connected to Studio. Claude wrote code, ran tests and took screenshots. The game's creator chose the direction, gave feedback and approved or rejected designs.
 
@@ -30,7 +30,6 @@ Glowtide Cove is a relaxed fishing game for Roblox, set in a moonlit sea cave. T
 18. [A faster map](#18-a-faster-map)
 19. [Ranks, leaderboards and the catch bar](#19-ranks-leaderboards-and-the-catch-bar)
 20. [What we learned](#what-we-learned)
-21. [What's left](#whats-left)
 
 ---
 
@@ -301,29 +300,6 @@ None of these have been play-tested yet.
 9. **Know when a timer starts and stops.** Check this before changing it.
 10. **Test like a real player.** Try normal clicking speeds and slow connections.
 11. **Say what hasn't been tested.** One good test doesn't prove everything works.
-
-## What's left
-
-**To build or finish**
-- [x] Build saving for fishing progress (real saves still need testing)
-- [ ] Add real leaderboard scores
-- [ ] Give better rods their own look (we've previewed five goofy rods and a rowboat shop, but they aren't in the game)
-- [ ] Give bug reports somewhere to go
-- [ ] Finish the tester panel and its tools
-- [ ] Find and fix the character head animation problem
-- [ ] Add more floors (players will try to reach the bottom, then start over; what they'll get for that isn't decided)
-
-**To check or test**
-- [ ] Check the newest work in the live version
-- [ ] Test saving progress with real Roblox saves
-- [ ] Fix the custom rock images, which didn't load in a test after the game moved to a group (they may need new permissions, but we haven't confirmed the cause)
-- [ ] Test on real phones, tablets and controllers
-- [ ] Test with several players
-- [ ] Test the staff tools with real staff and testers
-- [ ] Test the published game, including saved settings
-- [ ] Finish testing the security changes, including with lag and respawning
-
----
 
 ## About this repository
 
