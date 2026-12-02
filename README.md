@@ -9,11 +9,10 @@
 
 *How it's being made: what we built, what broke, and how we fixed it.*
 
-<br>
-
-> **The game's code is not public.** This is only a dev log. No scripts, no game files, nothing that helps cheaters.
-
 </div>
+
+> [!IMPORTANT]
+> **The game's code is not public.** This is only a dev log. No scripts, no game files, nothing that helps cheaters.
 
 ---
 
@@ -100,8 +99,11 @@ The ocean took the most tries.
 | A moving light pattern | The creator liked it. Kept. |
 | See-through water | Wrong. The creator wanted dark and shiny. |
 
-- The shine only shows on high graphics. Low settings look flatter.
-- Movement is slowed down, and **Less Motion** calms it more. Not medically tested, so we can't promise it's safe for everyone.
+> [!NOTE]
+> The shine only shows on high graphics. Low settings look flatter.
+
+> [!WARNING]
+> Movement is slowed down, and **Less Motion** calms it more. Not medically tested, so we can't promise it's safe for everyone.
 
 ## 8. Settings and music
 
@@ -126,9 +128,11 @@ We faked an Australian connection plus a lag spike.
 
 A big starfish spawn, wide wooden paths, rope, shells and three leaderboards.
 
-- **Biggest mistake:** the preview grew to **847 parts** that vanished when Play stopped.
-- **Fix:** rebuilt it all as saved parts.
-- **New rule:** save each approved piece before adding more.
+> [!CAUTION]
+> **Biggest mistake:** the preview grew to **847 parts** that vanished when Play stopped.
+
+> [!TIP]
+> **Fix:** rebuilt it all as saved parts. **New rule:** save each approved piece before adding more.
 
 ## 11. Talking worms
 
@@ -153,8 +157,8 @@ Four worms that sway, watch players and sleep. One, **JojoFluffy**, can chat.
 
 Coins, rods, fish and the Catch Book save regularly and when you leave.
 
-- 10 of 10 checks passed with fake saves.
-- **Not tested yet:** real Roblox saves.
+> [!NOTE]
+> 10 of 10 checks passed with fake saves. **Not tested yet:** real Roblox saves.
 
 ## 15. Phone and console tests
 
@@ -190,7 +194,8 @@ Nobody escaped the map. Spamming buttons broke nothing.
 | 7,000 seabed pieces | 500 pieces |
 | 16 FPS | **47 FPS** |
 
-- **Oops:** a beach change flooded the dock. The dock is now off-limits.
+> [!CAUTION]
+> **Oops:** a beach change flooded the dock. The dock is now off-limits.
 
 ## 19. Ranks and leaderboards
 
@@ -205,16 +210,17 @@ Not play-tested yet.
 
 ## What we learned
 
-1. **Show the design first.**
-2. **Ask when something is unclear.**
-3. **Work in small batches.**
-4. **Save before adding more.**
-5. **Check that changes really saved.**
-6. **If it's stuck, find out why.**
-7. **Check every side of the map.**
-8. **Match graphics settings before comparing.**
-9. **Test like a real player,** with laggy connections too.
-10. **Say what hasn't been tested.**
+> [!TIP]
+> 1. **Show the design first.**
+> 2. **Ask when something is unclear.**
+> 3. **Work in small batches.**
+> 4. **Save before adding more.**
+> 5. **Check that changes really saved.**
+> 6. **If it's stuck, find out why.**
+> 7. **Check every side of the map.**
+> 8. **Match graphics settings before comparing.**
+> 9. **Test like a real player,** with laggy connections too.
+> 10. **Say what hasn't been tested.**
 
 ---
 
