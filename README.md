@@ -149,7 +149,6 @@ Four worms that sway, watch players and sleep. One, **JojoFluffy**, can chat.
 
 ## 13. Staff tools
 
-- **Bug report form** for testers (can't send anywhere yet)
 - **Rank tags** above staff names
 - **Data wipe** for chosen staff, with a typed username to confirm
 
@@ -158,7 +157,7 @@ Four worms that sway, watch players and sleep. One, **JojoFluffy**, can chat.
 Coins, rods, fish and the Catch Book save regularly and when you leave.
 
 > [!NOTE]
-> 10 of 10 checks passed with fake saves. **Not tested yet:** real Roblox saves.
+> 11 of 11 checks passed with fake saves. **Not tested yet:** real Roblox saves.
 
 ## 15. Phone and console tests
 
@@ -176,10 +175,11 @@ A private copy of the game with its own saves, so tests never touch the real gam
 
 ## 17. The big bug test
 
-Almost everything tested with scripts. **4 bugs found, all 4 fixed:**
+Almost everything tested with scripts. **5 bugs found, all 5 fixed:**
 
 - Lag ate some clicks
 - Staff could use tools on the owner
+- Staff could use tools on each other
 - Tiny Fish Book buttons on phones
 - Fast clicks got wasted
 
