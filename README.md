@@ -210,17 +210,67 @@ Not play-tested yet.
 
 ## What we learned
 
+Every lesson here came from something that actually went wrong.
+
 > [!TIP]
-> 1. **Show the design first.**
-> 2. **Ask when something is unclear.**
-> 3. **Work in small batches.**
-> 4. **Save before adding more.**
-> 5. **Check that changes really saved.**
-> 6. **If it's stuck, find out why.**
-> 7. **Check every side of the map.**
-> 8. **Match graphics settings before comparing.**
-> 9. **Test like a real player,** with laggy connections too.
-> 10. **Say what hasn't been tested.**
+> ### 1. Show the design first
+> **Example:** on day 1, a whole new map was built without a picture. The creator didn't like it, and all of it was thrown away. The next idea, the moonlit sea cave, was drawn first. The creator loved it, and it's still the game today.
+>
+> **Now:** every new design starts as a picture on the real game view. Nothing gets built without a yes.
+
+> [!TIP]
+> ### 2. Ask when something is unclear
+> **Example:** the creator said "redo the sand". Claude changed its colour and shape, but the creator meant its texture. Then every new sand idea got rejected, and the old sand stayed.
+>
+> **Now:** one quick question first. It's faster than fixing the wrong thing.
+
+> [!TIP]
+> ### 3. Work in small batches
+> **Example:** one big bundled test ran for minutes and got stuck. Small tests, one at a time, found the problems faster.
+>
+> **Now:** build a small piece, test it, then do the next one.
+
+> [!CAUTION]
+> ### 4. Save before adding more
+> **Example:** the spawn preview grew to **847 parts** while Play was running. Play parts vanish when Play stops, so the whole spawn had to be rebuilt by script, piece by piece.
+>
+> **Now:** once a piece is approved, it's built properly and saved before anything new is added.
+
+> [!WARNING]
+> ### 5. Check that changes really saved
+> **Example:** a map script kept crashing with the same error after it was "fixed". The fix had never actually saved. A tool once even said an edit worked when it didn't.
+>
+> **Now:** after every save, check the change is really there, and that it saved to Roblox, not just to the computer.
+
+> [!TIP]
+> ### 6. If it's stuck, find out why
+> **Example:** Play wouldn't finish starting, and retrying didn't help. The real cause was a forgotten breakpoint, a marker that pauses code. Another time, an upload hung for 4 minutes because of a missing folder permission.
+>
+> **Now:** stop, look for the cause, then fix it. Never just retry.
+
+> [!TIP]
+> ### 7. Check every side of the map
+> **Example:** the cave looked great looking out to sea. But the back wall was lumpy, split into purple and blue, and looked like camouflage.
+>
+> **Now:** look from every side before calling something done.
+
+> [!NOTE]
+> ### 8. Match graphics settings before comparing
+> **Example:** the creator's photo had dark, shiny water. Ours looked flat, so Claude made the water see-through, which was wrong. The photo was on the highest graphics, and our test was on Automatic. Same water, different setting.
+>
+> **Now:** check the graphics level before comparing pictures.
+
+> [!TIP]
+> ### 9. Test like a real player
+> **Example:** fishing worked perfectly on a fast connection. With a fake Australian connection and a lag spike, players caught **0 of 3** fish, because the lag bunched normal clicks together so they looked like spam.
+>
+> **Now:** test with lag, with phones, with fast clicks and with silly button-mashing.
+
+> [!IMPORTANT]
+> ### 10. Say what hasn't been tested
+> **Example:** most bug tests used scripts to click. That's useful, but it's not a real player. Real phones, real saves and real controllers still haven't been tested.
+>
+> **Now:** every result says what was tested, how, and what wasn't.
 
 ---
 
