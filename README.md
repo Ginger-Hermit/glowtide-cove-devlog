@@ -1,16 +1,13 @@
 ﻿<div align="center">
 
-# Glowtide Cove
+<img src="banner.svg" alt="Glowtide Cove" width="100%">
 
-**A relaxed fishing game for Roblox, set in a moonlit sea cave.**
-<br>
+![Status](https://img.shields.io/badge/status-in%20development-7ef9ff?style=for-the-badge&labelColor=0b1030)
+![Log](https://img.shields.io/badge/log-29%20Nov%20%E2%80%93%203%20Dec%202026-c9a7ff?style=for-the-badge&labelColor=0b1030)
+![Roblox](https://img.shields.io/badge/made%20in-Roblox%20Studio-ffd27e?style=for-the-badge&labelColor=0b1030)
+![Luau](https://img.shields.io/badge/code-Luau-1fb5b0?style=for-the-badge&labelColor=0b1030)
+
 *How it's being made: what we built, what broke, and how we fixed it.*
-
-<br>
-
-| Status | Log covers | Made with |
-|:---:|:---:|:---:|
-| In development, private | 29 Nov – 3 Dec 2026 | Roblox Studio, Luau, Claude |
 
 <br>
 
