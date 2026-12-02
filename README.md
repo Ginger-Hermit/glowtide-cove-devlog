@@ -4,7 +4,7 @@ Glowtide Cove is a relaxed fishing game for Roblox, set in a moonlit sea cave. T
 
 > **The game's code is not public.** This repository is only a development log. It has no scripts or game files, and it leaves out details that could help cheaters.
 
-**Status (30 November 2026):** in development and private. This log covers 29–30 November. The creator has published the game privately on Roblox, but we haven't checked the live version yet.
+**Status (3 December 2026):** in development and private. This log covers 29 November – 3 December. The creator has published the game privately on Roblox, but we haven't checked the live version yet.
 
 **Made with:** Roblox Studio, Luau (Roblox's coding language), and Claude, an AI assistant connected to Studio. Claude wrote code, ran tests and took screenshots. The game's creator chose the direction, gave feedback and approved or rejected designs.
 
@@ -26,8 +26,11 @@ Glowtide Cove is a relaxed fishing game for Roblox, set in a moonlit sea cave. T
 14. [Saving progress](#14-saving-progress)
 15. [Phone, console and slow internet tests](#15-phone-console-and-slow-internet-tests)
 16. [A separate test game](#16-a-separate-test-game)
-17. [What we learned](#what-we-learned)
-18. [What's left](#whats-left)
+17. [A big bug test](#17-a-big-bug-test)
+18. [A faster map](#18-a-faster-map)
+19. [Ranks, leaderboards and the catch bar](#19-ranks-leaderboards-and-the-catch-bar)
+20. [What we learned](#what-we-learned)
+21. [What's left](#whats-left)
 
 ---
 
@@ -252,6 +255,36 @@ We did these tests in Studio, not on real devices. Saving was off, and scripts o
 The creator made a private copy of the game for testing. Its saves are separate, so tests there won't change saves in the main game. Changes don't copy between the two games, so we check which one is open before editing, saving or publishing.
 
 In Studio, the test game's map and spawn loaded. The only errors in the log were about saving, because Studio's access to saved data is off. We haven't tested fishing, selling or saving in the live test game.
+
+## 17. A big bug test
+
+We tested almost everything with scripts. Found 4 bugs, fixed all 4:
+
+- Lag ate some clicks
+- Staff could use tools on the owner
+- Tiny Fish Book buttons on phones
+- Fast clicks got wasted
+
+Nobody escaped the map. Spamming buttons broke nothing.
+
+## 18. A faster map
+
+**New stuff:** straight dock, octopuses, buoys, seaweed net, new beach and seabed.
+
+**Problem:** the seabed was 7,000 tiny pieces. Only 16 FPS.
+
+**Fix:** merged it into 500 pieces. Now 47 FPS.
+
+**Oops:** a beach change flooded the dock. Now the dock is off-limits.
+
+## 19. Ranks, leaderboards and the catch bar
+
+- **Rank icons:** new ghost icons for each staff rank.
+- **Leaderboards:** tabs for weekly and monthly scores.
+- **Catch bar:** sped up a little. The creator liked it.
+- **Store:** a wooden plank store, with no items yet.
+
+None of these have been play-tested yet.
 
 ---
 
