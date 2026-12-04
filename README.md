@@ -3,7 +3,7 @@
 <img src="banner.svg" alt="Glowtide Cove" width="100%">
 
 ![Status](https://img.shields.io/badge/status-in%20development-7ef9ff?style=for-the-badge&labelColor=0b1030)
-![Log](https://img.shields.io/badge/log-29%20Nov%20%E2%80%93%203%20Dec%202026-c9a7ff?style=for-the-badge&labelColor=0b1030)
+![Log](https://img.shields.io/badge/log-29%20Nov%20%E2%80%93%204%20Dec%202026-c9a7ff?style=for-the-badge&labelColor=0b1030)
 ![Roblox](https://img.shields.io/badge/made%20in-Roblox%20Studio-ffd27e?style=for-the-badge&labelColor=0b1030)
 ![Luau](https://img.shields.io/badge/code-Luau-1fb5b0?style=for-the-badge&labelColor=0b1030)
 
@@ -26,7 +26,8 @@
 | [4. Lights and decorations](#4-lights-and-decorations) | [11. Talking worms](#11-talking-worms) | [15. Phone and console tests](#15-phone-and-console-tests) |
 | [7. The ocean](#7-the-ocean) | [13. Staff tools](#13-staff-tools) | [16. A separate test game](#16-a-separate-test-game) |
 | [10. The new spawn](#10-the-new-spawn) | [19. Ranks and leaderboards](#19-ranks-and-leaderboards) | [17. The big bug test](#17-the-big-bug-test) |
-| [18. A faster map](#18-a-faster-map) | | [What we learned](#what-we-learned) |
+| [18. A faster map](#18-a-faster-map) | | [20. The second test marathon](#20-the-second-test-marathon) |
+| | | [What we learned](#what-we-learned) |
 
 **Who did what:** the creator chose the direction and said yes or no to designs. Claude, an AI assistant connected to Studio, wrote code and ran tests.
 
@@ -199,13 +200,38 @@ Nobody escaped the map. Spamming buttons broke nothing.
 
 ## 19. Ranks and leaderboards
 
-- Ghost icons for each staff rank
+- Ghost icons for each staff rank (later swapped for plain, bigger text)
 - Weekly and monthly leaderboard tabs
 - A slightly faster catch bar (the creator liked it)
 - A wooden plank store, no items yet
 
 Not play-tested yet.
 
+## 20. The second test marathon
+
+Code review, every rarity and rod, 6 internet speeds, a controller, and getting kicked out mid-catch. **7 bugs found, all 7 fixed:**
+
+| Bug | What players saw |
+|---|---|
+| Rod held like a spear | After the first cast, the rod stuck out straight for the rest of the visit |
+| Rods all the same speed | A Golden Rod waited as long as a stick |
+| Very bad internet | Almost every fish got away at ~700 ms ping |
+| Controller and Fish Book | No easy way to change tabs |
+| Hidden name tag | Could come back by itself |
+| TV edges | Buttons sat where some TVs cut the picture off |
+| Future rarities | Would have landed in the wrong Fish Book tab |
+
+| Internet | Ping | Fishing |
+|---|---:|---|
+| Fiber to bad 3G | 27 to 382 ms | Fine |
+| Terrible, before the fix | ~700 ms | about 0 / 4 caught |
+| Terrible, after the fix | ~700 ms | **4 / 6 caught** |
+
+> [!TIP]
+> Saving held up too: kicked out halfway through a fish, the save still finished and the player could rejoin straight away.
+
+> [!WARNING]
+> Fake lag from an older test was still switched on in Studio, so some tests ran laggy by accident. Test settings now get checked before and after.
 ---
 
 ## What we learned
